@@ -1,0 +1,11 @@
+# الحمولات الضخمة والفهارس المحلية
+*.apk
+*.obb
+manifest.json
+*.tmp
+*.tar.xz
+*.img
+
+# ملفات النظام والمحرر
+.DS_Store
+Thumbs.db
