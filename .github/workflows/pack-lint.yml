@@ -1,0 +1,28 @@
+name: pack-lint
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  lint-and-dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Syntax check shell scripts
+        run: |
+          bash -n scripts/build-pack.sh
+          bash -n scripts/verify-pack.sh
+
+      - name: Dry-run manifest build and verify
+        run: |
+          chmod +x scripts/build-pack.sh scripts/verify-pack.sh
+          TMP_PAYLOAD="$(mktemp -d)"
+          TMP_MANIFEST="$(mktemp)"
+          trap 'rm -rf "$TMP_PAYLOAD" "$TMP_MANIFEST"' EXIT
+          ./scripts/build-pack.sh "$TMP_PAYLOAD" "$TMP_MANIFEST"
+          ./scripts/verify-pack.sh "$TMP_PAYLOAD" "$TMP_MANIFEST"
